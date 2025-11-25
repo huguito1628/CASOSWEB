@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casos de ML — Detector de Fraude, Segmentación y Más</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PptxGenJS/3.12.0/pptxgen.bundle.js"></script>
+
+  <style>
+    :root{ --accent:#6f42c1; --muted:#6c757d; --bg:#0f1724; }
+    body{ font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,#f8fafc 0%, #eef2ff 60%); color:#0b1724; padding-top: 80px; }
+    .hero{ background: linear-gradient(90deg, rgba(111,66,193,0.08), rgba(99,102,241,0.04)); border-radius:1rem; padding:2.5rem; }
+    .accent{ color:var(--accent); }
+    .card-ghost{ background:rgba(255,255,255,0.9); border:0; box-shadow:0 8px 24px rgba(14,30,37,0.06); }
+    pre { background:#0b1220; color:#e6eef8; padding:1rem; border-radius:.5rem; overflow:auto; }
+    .chip{ display:inline-block; background:#f1f5f9; color:#0b1724; padding:.2rem .6rem; border-radius:999px; font-weight:600; font-size:.85rem; }
+    footer{ padding:2rem 0; }
+    @media (max-width:576px){ .hero{ padding:1.25rem } }
+    html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+    section[id] { scroll-margin-top: 120px; }
+    .case-img { max-height: 220px; width: 100%; object-fit: cover; border-radius: 12px; }
+    .case-img-wrap { display:flex; align-items:center; justify-content:center; height:100%; padding-left:1rem; }
+    @media (max-width: 991.98px) { .case-img-wrap { padding-left:0; margin-top:1rem; } }
+    .case-img-box { display: flex; justify-content: center; align-items: center; height: 100%; }
+    @media print {
+      body { background: white !important; color: black !important; }
+      nav, footer, button { display: none !important; }
+      .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+      section { page-break-after: always; }
+      .case-img { max-height: 180px !important; object-fit: contain !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm px-3 px-md-5 py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <div class="chip">ML</div>
+        <div>
+          <strong>Casos de Aprendizaje Automático</strong>
+          <div style="font-size:.8rem; color:var(--muted);">Detector de Fraude, Segmentación, RL y más</div>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#caso-a">Caso A</a></li>
+          <li class="nav-item"><a class="nav-link" href="#caso-b">Caso B</a></li>
+          <li class="nav-item"><a class="nav-link" href="#caso-c">Caso C</a></li>
+          <li class="nav-item"><a class="nav-link" href="#caso-d">Caso D</a></li>
+          <li class="nav-item"><a class="nav-link" href="#caso-e">Caso E</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <section class="hero mb-4">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="display-6">Soluciones prácticas de Machine Learning</h1>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <img src="https://www.captia.es/assets/img/web/ML.jpg" 
+            alt="Machine Learning" class="img-fluid rounded" style="max-width:200px;">
+        </div>
+      </div>
+    </section>
+
+    <!-- CASO A -->
+<section id="caso-a" class="mb-5">
+    <div class="card card-ghost p-4">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2 class="accent">CASO A – Detective del Fraude Bancario</h2>
+          <hr>
+          <h5>¿Qué tipo de aprendizaje usarías?</h5>
+          <p><strong>Supervisado</strong></p>
+          <h5>¿Qué modelo sería útil?</h5>
+          <p>Logistic Regression, Random Forest, XGBoost, redes neuronales o ensembles si hay muchos datos.</p>
+          <h5>¿Qué datos necesitarían?</h5>
+          <ul>
+            <li>Datos de transacción: monto, moneda, hora/día, ubicación, merchant, tipo de compra.</li>
+            <li>Datos del cliente: historial de compras, límite de crédito, edad, dispositivo, IP.</li>
+            <li>Features derivados: velocidad de transacciones, distancia entre compras, promedio y desviación de gasto.</li>
+            <li>Etiquetas: fraude / no fraude. Marca temporal para detectar concept drift.</li>
+          </ul>
+          <h5>Recomendaciones y riesgos:</h5>
+          <ul>
+            <li>Métricas para desbalanceo: AUC-ROC, F1, precision-recall.</li>
+            <li>Monitorear drift y actualizar modelos.</li>
+            <li>Evitar sesgo y falsos positivos que dañen la experiencia del cliente.</li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <div class="case-img-wrap">
+            <img src="https://latinia.com/wp-content/uploads/Fraud2-1120x747.jpg" alt="Fraude" class="case-img">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CASO B -->
+<section id="caso-b" class="mb-5">
+    <div class="card card-ghost p-4">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2 class="accent">CASO B – Cliente Misterioso (Segmentación)</h2>
+          <hr>
+          <h5>¿Qué tipo de aprendizaje usarías?</h5>
+          <p><strong>No supervisado</strong></p>
+          <h5>¿Qué técnica aplicaría tu grupo?</h5>
+          <ul>
+            <li>K-means</li>
+            <li>Clustering jerárquico</li>
+            <li>DBSCAN</li>
+            <li>GMM</li>
+          </ul>
+          <h5>Problemas que podrían encontrar</h5>
+          <ul>
+            <li>Escalas diferentes → usar normalización.</li>
+            <li>Elegir número correcto de clusters.</li>
+            <li>Datos incompletos o outliers.</li>
+          </ul>
+          <h5>Objetivo</h5>
+          <p>Segmentar clientes para campañas de marketing.</p>
+        </div>
+        <div class="col-lg-4">
+          <div class="case-img-box">
+            <img src="https://media.istockphoto.com/id/608510248/es/vector/ilustraci%C3%B3n-de-vectores-de-personas-desconocidas.jpg?s=612x612&w=0&k=20&c=HP4o8o-M_mdhFv0SfTVqLR8exRGj6yG06EdeNagd_r8=" class="case-img" alt="Segmentación">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASO C -->
+<section id="caso-c" class="mb-5">
+    <div class="card card-ghost p-4">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2 class="accent">CASO C – El Robot Explorador</h2>
+          <hr>
+          <h5>¿Qué tipo de aprendizaje usarías?</h5>
+          <p><strong>Aprendizaje por refuerzo</strong></p>
+          <h5>¿Qué es la recompensa en este caso?</h5>
+          <p>+1 por encontrar la salida, -1 por chocar con paredes.</p>
+          <h5>¿Qué pasaría si el robot aprende una mala estrategia?</h5>
+          <p>Podría quedarse en bucles sin avanzar o maximizar recompensas locales en lugar de la global.</p>
+          <h5>Algoritmos posibles</h5>
+          <ul>
+            <li>Q-Learning</li>
+            <li>Deep Q-Network (DQN)</li>
+            <li>Policy Gradients</li>
+          </ul>
+          <h5>Problemas que podrían aparecer</h5>
+          <ul>
+            <li>Exploración vs explotación</li>
+            <li>Ambientes muy grandes o complejos</li>
+            <li>Tiempo alto de entrenamiento</li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <div class="case-img-box">
+            <img src="https://tn.com.ar/resizer/v2/este-robot-humanoide-puede-saludar-saltar-caminar-hacia-adelante-y-hacia-atras-entre-otras-funciones-foto-unitree-FPPGMYL2DVDNFD7V2QPTIU5NYA.jpg?auth=dd9fec8099a7239d6e78aade46982e3731908a8963e9261609c80f0ef42f4eea&width=1023" class="case-img" alt="Robot explorador">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASO D -->
+<section id="caso-d" class="mb-5">
+    <div class="card card-ghost p-4">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2 class="accent">CASO D – Predicción de Ventas</h2>
+          <hr>
+          <h5>¿Qué tipo de aprendizaje usarías?</h5>
+          <p><strong>Supervisado (regresión)</strong></p>
+          <h5>¿Clasificación o regresión?</h5>
+          <p>Regresión</p>
+          <h5>Factores que podrían influir</h5>
+          <ul>
+            <li>Historial de ventas</li>
+            <li>Fechas (día, mes, año)</li>
+            <li>Promociones y descuentos</li>
+            <li>Estacionalidades</li>
+            <li>Cambios en mercado y eventos externos</li>
+          </ul>
+          <h5>Modelos útiles</h5>
+          <ul>
+            <li>Regresión lineal</li>
+            <li>ARIMA / SARIMA</li>
+            <li>Facebook Prophet</li>
+            <li>Redes neuronales LSTM</li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <div class="case-img-box">
+            <img src="https://tecnosoluciones.com/wp-content/uploads/2023/04/pronosticos-de-ventas-para-las-decisiones-empresariales-efectivas.png" class="case-img" alt="Predicción de ventas">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASO E -->
+<section id="caso-e" class="mb-5">
+    <div class="card card-ghost p-4">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2 class="accent">CASO E – Detección de Anomalías en Sensores</h2>
+          <hr>
+          <h5>¿Supervisado o no supervisado?</h5>
+          <p>No supervisado / semi-supervisado</p>
+          <h5>Modelos recomendados</h5>
+          <ul>
+            <li>Isolation Forest</li>
+            <li>One-Class SVM</li>
+            <li>Autoencoders</li>
+            <li>Local Outlier Factor (LOF)</li>
+          </ul>
+          <h5>Datos necesarios</h5>
+          <ul>
+            <li>Lecturas normales de sensores</li>
+            <li>Temperatura, presión, vibración</li>
+            <li>Datos en tiempo real</li>
+            <li>Historial de fallos</li>
+          </ul>
+          <h5>Importancia de la limpieza de datos</h5>
+          <ul>
+            <li>Eliminar ruido para evitar falsos positivos</li>
+            <li>Normalización de datos para detectar anomalías correctamente</li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <div class="case-img-box">
+            <img src="https://pandorafms.com/blog/wp-content/uploads/2018/12/deteccion-de-anomalias-featured.png" class="case-img" alt="Sensores IoT">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="bg-white border-top">
+    <div class="container py-4 d-flex justify-content-between align-items-center">
+      <div>
+        <div class="text-muted">Contenidos: Casos A–E (Fraude, Segmentación, RL, Ventas, Sensores)</div>
+      </div>
+      <div class="text-muted">© 2025</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
